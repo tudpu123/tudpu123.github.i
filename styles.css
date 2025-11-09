@@ -1,0 +1,730 @@
+/* 高级样式和动画效果 */
+
+/* 页面加载动画 */
+body {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+/* 游戏卡片悬停效果增强 */
+.game-card {
+    transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.game-card:hover::before {
+    left: 100%;
+}
+
+.game-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* 按钮高级动画 */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn.btn-primary {
+    background: linear-gradient(45deg, #00cc00, #009900);
+    border: none;
+    color: white;
+}
+
+.btn.btn-secondary {
+    background: transparent;
+    border: 1px solid #00cc00;
+    color: #00cc00;
+}
+
+.btn.recharge-btn {
+    background: linear-gradient(45deg, #ff9900, #ff6600);
+    border: none;
+    color: white;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.btn.recharge-btn:hover {
+    background: linear-gradient(45deg, #ffaa00, #ff8800);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 153, 0, 0.4);
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 5px rgba(255, 153, 0, 0.5);
+    }
+    to {
+        box-shadow: 0 0 15px rgba(255, 153, 0, 0.8), 0 0 25px rgba(255, 153, 0, 0.5);
+    }
+}
+
+/* 充值弹窗样式 */
+.user-balance {
+    background: rgba(0, 255, 0, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.user-balance p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #00ff00;
+}
+
+.payment-methods {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.payment-option {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s;
+    background: #1a1a1a;
+}
+
+.payment-option:hover {
+    border-color: #00cc00;
+    background: #2a2a2a;
+}
+
+.payment-option input[type="radio"] {
+    display: none;
+}
+
+.payment-option input[type="radio"]:checked + span {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.payment-option input[type="radio"]:checked {
+    background: #2a2a2a;
+}
+
+.recharge-info {
+    background: rgba(255, 153, 0, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+    margin: 15px 0;
+    border-left: 3px solid #ff9900;
+}
+
+.recharge-info p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #ffaa00;
+}
+
+/* 导航栏余额显示 */
+.user-balance-nav {
+    margin-left: 20px;
+    color: #00ff00;
+    font-weight: bold;
+    font-size: 14px;
+    background: rgba(0, 255, 0, 0.1);
+    padding: 5px 10px;
+    border-radius: 15px;
+    border: 1px solid rgba(0, 255, 0, 0.3);
+    animation: pulse 2s infinite;
+}
+
+/* 渐变文字效果 */
+.logo {
+    background: linear-gradient(45deg, #4CAF50, #8BC34A);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 3s ease infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 卡片网格动画 */
+.games-grid, .promo-cards {
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(76, 175, 80, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(76, 175, 80, 0.8);
+}
+
+/* 输入框焦点动画 */
+input:focus {
+    animation: inputFocus 0.3s ease;
+}
+
+@keyframes inputFocus {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.01);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 模态框高级动画 */
+.modal-content {
+    animation: modalSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 粒子背景容器 */
+.bg-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* 数字计数器动画 */
+.count-up {
+    animation: countUp 2s ease-out forwards;
+}
+
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 3D卡片效果 */
+.game-card {
+    perspective: 1000px;
+}
+
+.game-info {
+    transition: transform 0.3s ease;
+}
+
+.game-card:hover .game-info {
+    transform: translateY(-5px);
+}
+
+/* 游戏统计标签 */
+.game-stats span {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.game-stats span:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* 悬停时显示额外信息 */
+.game-card .extra-info {
+    position: absolute;
+    bottom: -100px;
+    left: 0;
+    right: 0;
+    background: rgba(22, 33, 62, 0.95);
+    padding: 1rem;
+    transition: bottom 0.3s ease;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.game-card:hover .extra-info {
+    bottom: 0;
+}
+
+/* 加载状态动画 */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #4CAF50;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+    .games-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .promo-cards {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+    .game-card,
+    .promo-card {
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .btn {
+        border: 2px solid;
+    }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* 深色主题优化 */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #0f0f1e 0%, #121a2e 100%);
+    }
+    
+    .navbar {
+        background: rgba(15, 15, 30, 0.95);
+    }
+}
+
+/* 卡片阴影增强 */
+.game-card,
+.promo-card {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* 按钮组样式 */
+.btn-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-group .btn {
+    flex: 1;
+}
+
+/* 标签样式 */
+.tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* 进度条样式 */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 1rem 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+/* 卡片网格间距调整 */
+.games-grid {
+    gap: 1.5rem;
+}
+
+/* 促销卡片特殊效果 */
+.promo-card {
+    transition: all 0.4s ease;
+}
+
+.promo-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* 导航栏样式 */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+/* 导航栏滚动效果 */
+.navbar.scrolled {
+    padding: 10px 30px;
+    background: rgba(0, 0, 0, 0.9);
+    box-shadow: 0 2px 20px rgba(0, 255, 0, 0.1);
+}
+
+/* 玩家数量指示器 */
+.player-count {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 255, 0, 0.8);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 0 0 2px rgba(0, 255, 0, 0.5);
+    animation: pulse 2s infinite;
+}
+
+/* 游戏分类标签组 */
+.category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+}
+
+/* 焦点指示器 */
+.btn:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #4CAF50;
+    outline-offset: 2px;
+}
+
+/* 文本选择样式 */
+::selection {
+    background: rgba(76, 175, 80, 0.3);
+    color: #fff;
+}
+
+::-moz-selection {
+    background: rgba(76, 175, 80, 0.3);
+    color: #fff;
+}
+
+/* 页脚链接悬停效果 */
+.footer-column a {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.footer-column a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #4CAF50;
+    transition: width 0.3s ease;
+}
+
+.footer-column a:hover::after {
+    width: 100%;
+}
+
+/* 游戏图片容器优化 */
+.game-card .game-image-container {
+    position: relative;
+    overflow: hidden;
+    height: 180px;
+}
+
+.game-card .game-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.game-card:hover .game-image {
+    transform: scale(1.15);
+}
+
+/* 徽章样式 */
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e74c3c;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 10;
+}
+
+.badge.new {
+    background: #3498db;
+}
+
+.badge.hot {
+    background: #e74c3c;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 255, 0, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 0, 0);
+    }
+}
+
+/* 通知系统样式 */
+.notification-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 320px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.notification {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(0, 255, 0, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(0, 255, 0, 0.2);
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    overflow: hidden;
+    position: relative;
+}
+
+.notification::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0;
+    background: linear-gradient(90deg, #00ff00, #00cc00);
+    animation: progress 5s linear;
+}
+
+@keyframes progress {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+.notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.notification-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.notification-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.1);
+}
+
+.notification p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* 不同类型通知的样式 */
+.notification-new::before {
+    background: linear-gradient(90deg, #00ff00, #00cc00);
+}
+
+.notification-promo::before {
+    background: linear-gradient(90deg, #ff9900, #ff6600);
+}
+
+.notification-invite::before {
+    background: linear-gradient(90deg, #6600ff, #9933ff);
+}
+
+.notification-system::before {
+    background: linear-gradient(90deg, #3366ff, #0099cc);
+}
